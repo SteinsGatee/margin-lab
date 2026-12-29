@@ -27,21 +27,77 @@ textarea,pre,code,.mono{font:14px/1.6 var(--mono)}textarea{padding:12px;resize:v
 #notice:not(:empty){padding:10px 14px;margin:14px 0;background:var(--pale);border-left:3px solid var(--accent);border-radius:4px;overflow-wrap:anywhere}
 details{margin:20px 0;font-size:14px}summary{cursor:pointer;font-weight:600;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:22px 0 30px;margin-top:32px}
-.split{grid-template-columns: .88fr 1.12fr;align-items:start}h2 small{margin-left:6px;font-weight:400}.hero{background:#103e32;color:#f5fff2;border-radius:18px;margin-bottom:16px;padding:24px 28px;background-image:radial-gradient(ellipse at top right,#2a6754,transparent 60%)}.hero span{color:#c4e0d4;font-size:14px}.hero strong{display:block;font-size:clamp(36px,5vw,54px);color:#c6f591;letter-spacing:-.04em;overflow-wrap:anywhere}.hero strong.loss{color:#ffb79e}.hero b{display:block;font-size:20px;overflow-wrap:anywhere}.hero .grid{border-top:1px solid #ffffff38;padding-top:18px;margin-top:12px}#fields{margin:24px 0;gap:20px 14px}input{background:#fafbf8;font-size:17px}table{margin-top:15px}tr:first-child td{font-weight:600}.negative td:nth-child(2){color:#b43928}details.box{margin:20px 0}.box details{margin-bottom:0}#result{min-width:0}.split>div{min-width:0}
-@media(max-width:760px){header{padding:16px 0}header strong{font-size:17px}header span{font-size:12px}.title{margin:24px 0 20px;gap:18px}p{font-size:14px}.split{grid-template-columns:minmax(0,1fr);gap:14px}.box{padding:17px;border-radius:14px}th,td{padding:10px}.grid{gap:12px}footer{margin-top:24px}}
+
+:root{--bg:#f4f6f1;--ink:#16352c;--line:#dce4db;--pale:#f2f6ef;--cta:#0e5c47;--accent:#62a47d}
+main{width:min(1150px,93%)}
+header{padding:19px 0}
+header svg{background:#124736;color:#d0fd8e}
+header strong{letter-spacing:-.8px;font-size:21px}
+.title{margin:26px 0}
+h1{font-size:clamp(28px,3vw,36px)}
+.title p{font-size:14px}
+.actions button{padding:8px 18px;border-radius:24px}
+.split{grid-template-columns:minmax(340px,.85fr) minmax(0,1.37fr);align-items:start}
+.split>div{min-width:0}
+.box{border-radius:20px;box-shadow:0 4px 12px rgba(32,66,42,.025)}
+h2 small{margin-left:6px;font-weight:400}
+#fields{margin:22px 0;gap:18px 14px}
+.field{display:flex;align-items:center;gap:6px;border:1px solid #d8e0d6;background:#f8faf6;border-radius:11px;margin-top:6px;padding:0 12px}
+.field:focus-within{outline:2px solid var(--accent)}
+.field:has(:invalid){border-color:#c86153}
+.field i{color:#567163;font-weight:500;font-style:normal}
+input{margin-top:0!important;font:550 17px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;background:none;min-height:45px;border:none;padding:8px 0;border-radius:0;outline:none!important}
+.hero{background:#103c32;color:#f5fff2;border-radius:20px;margin-bottom:16px;padding:24px 28px;background-image:radial-gradient(ellipse at top right,#25594b,transparent 73%)}
+.hero span{color:#c8ded4;font-size:13px}
+.hero strong{display:block;font-size:clamp(32px,4vw,52px);color:#d0fa95;letter-spacing:-.04em;overflow-wrap:anywhere;line-height:1.25;margin:6px 0}
+.hero strong.loss{color:#ffb699}
+.hero b{display:block;font-size:clamp(16px,1.6vw,20px);overflow-wrap:anywhere;letter-spacing:-.02em}
+.hero .grid{grid-template-columns:1fr 1fr 1fr;border-top:1px solid #ffffff38;padding-top:17px;margin-top:18px;gap:14px}
+.headline{display:flex;gap:14px;align-items:center;justify-content:space-between}
+.headline>div{min-width:0}
+.ring{width:106px;flex:none;aspect-ratio:1;position:relative}
+.ring svg{width:100%;display:block}
+.ring figcaption{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:12px;color:#d9e9df}
+.ring figcaption b{font-size:17px;color:white}
+figure{margin:0}
+#breakdown{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+.bar{display:flex;height:13px;border-radius:4px;overflow:hidden;margin:13px 0 15px}
+.bar i+i{border-left:2px solid white}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}
+.legend div{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.legend i{display:block;flex:none;width:9px;height:9px;border-radius:3px}
+.legend b{margin-left:auto;color:var(--ink);overflow-wrap:anywhere}
+table{margin-top:15px;table-layout:fixed}
+th,td{padding:11px 10px;text-align:right}
+tr:first-child td{font-weight:600}
+th:first-child,td:first-child{width:17%;text-align:left}
+th:nth-child(3){width:35%}
+th:nth-child(2){width:22%}
+.negative td:nth-child(3){color:#b43928}
+.metric{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.metric i{width:47%;height:7px;background:#edf2ec;border-radius:3px;overflow:hidden}
+.metric em{display:block;height:100%;border-radius:3px;background:#47976b}
+.negative em{background:#d97756}
+.metric span{min-width:0}
+#notice:not(:empty){background:#fff2e8;border-color:#ce6b4c}
+details.box{margin:20px 0}.box details{margin-bottom:0}
+@media(max-width:960px){.legend{gap:7px 12px}.box{padding:18px}.split{gap:14px;grid-template-columns:minmax(310px,.88fr) minmax(0,1.22fr)}.metric i{display:none}.metric{justify-content:end}.hero{padding:20px}.ring{width:92px}th,td{padding:12px 5px}.legend b{font-size:12px}}
+@media(max-width:760px){header{padding:16px 0}header strong{font-size:17px}header span{font-size:12px}.title{margin:24px 0 20px;gap:16px}.split{grid-template-columns:minmax(0,1fr);gap:14px}.box,.hero{padding:17px;border-radius:16px}.grid{gap:12px}footer{margin-top:24px}#fields{gap:12px;margin:14px 0}.hero .grid{gap:10px}.hero b{font-size:16px}.hero span{font-size:12px}.field{padding:0 9px}.field input{min-height:40px}th,td{font-size:12px}#breakdown{margin-top:16px;padding-top:14px}.bar{margin:10px 0}.ring{width:88px}}
+@media(max-width:375px){.legend{grid-template-columns:1fr}.hero .grid{grid-template-columns:1fr 1fr}th,td{padding:8px 3px}}
 </style>
 <main>
 <header><strong><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 15l5-6 4 3 6-8M15 4h5v5"/></svg>Margin Lab</strong><span>本地处理 · 数据不上传</span></header>
-<div class="title"><div><h1>电商利润试算</h1><p>输入一笔订单的成本，看看每单能留下多少，以及广告最多能花多少。</p></div><div class="actions"><button id="sample">恢复示例</button><button class="main" id="save">导出试算表 ↓</button></div></div>
+<div class="title"><div><h1>电商利润试算</h1><p>算清一单赚多少，再看折扣和广告费能留多少余地。</p></div><div class="actions"><button id="sample">恢复示例</button><button class="main" id="save">导出试算表 ↓</button></div></div>
 <div id="notice" role="status"></div>
 <div class="split">
-<section class="box"><h2>每笔支付订单 <small>人民币 · 元</small></h2>
+<section class="box"><h2>订单参数 <small>人民币结算</small></h2>
 <div class="grid" id="fields"></div>
-<details open><summary>试算口径</summary><p>按全额退款计算，退款商品可完好入库，货款和平台费全退。每笔订单都付出发货与投放成本，退款单另付退货运费。未计税费、固定开支和库存损耗。</p></details></section>
+<section id="breakdown"></section>
+<details><summary>试算口径</summary><p>按全额退款计算，退款商品可完好入库，货款和平台费全退。每笔订单都付出发货与投放成本，退款单另付退货运费。未计税费、固定开支和库存损耗。</p></details></section>
 <div>
 <section id="result" aria-live="polite"></section>
-<section class="box"><div class="row"><h2>折扣模拟</h2><small>其他条件不变</small></div>
-<div class="scroll"><table><thead><tr><th>售价</th><th>每单贡献利润</th><th>保本广告费</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="box"><div class="row"><h2>折扣模拟</h2><small>按每单贡献利润比较</small></div>
+<div class="scroll"><table><thead><tr><th>折扣</th><th>售价</th><th>贡献利润</th><th>保本广告费</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 </div></div>
 <details class="box"><summary>这几个数字怎么算？</summary>
 <p>留存收入 = 售价 × (1 − 退款率)。保本广告费 = 留存收入 × (1 − 平台费率) − 商品成本 × (1 − 退款率) − 发货成本 − 退款率 × 退货运费。</p>
@@ -67,14 +123,19 @@ const fields=[
 ];
 for(const [id,name,value] of fields){
   const label=document.createElement('label'), input=document.createElement('input');
-  label.textContent=name;
+  label.textContent=name.replace(' (%)','');
+  const field=document.createElement('span'),unit=document.createElement('i');
+  field.className='field';
+  unit.textContent=id==='count'?'笔':['fee','returns'].includes(id)?'%':'¥';
   input.type='number';input.id=id;input.min=id==='count'?1:0;
   input.step=id==='count'?1:'any';input.required=true;
   if(['fee','returns'].includes(id))input.max=100;
   input.value=value;
-  label.append(input);$('fields').append(label);
+  if(unit.textContent==='¥')field.append(unit,input);
+  else field.append(input,unit);
+  label.append(field);$('fields').append(label);
 }
-const money=x=>'¥'+x.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money=x=>'¥'+(Math.abs(x)<0.005?0:x).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
 function calculate({price,cost,ship,ads,fee,returns,back,count}){
   const keep=1-returns/100, revenue=price*keep;
   const cap=revenue*(1-fee/100)-cost*keep-ship-back*(1-keep);
@@ -82,7 +143,7 @@ function calculate({price,cost,ship,ads,fee,returns,back,count}){
   return {profit,cap,total:profit*count,rate:revenue?profit/revenue*100:null,roas:cap>0?price/cap:null};
 }
 function render(){
-  say();$('rows').replaceChildren();$('result').replaceChildren();
+  say();$('breakdown').replaceChildren();$('rows').replaceChildren();$('result').replaceChildren();
   const v={}; $('save').disabled=true;
   for(const [id,name] of fields){
     if(!$(id).validity.valid)return say('请检查「'+name+'」的数值范围。');
@@ -91,17 +152,46 @@ function render(){
   const r=calculate(v);
   if(!Number.isFinite(r.total))return say('数值太大，请调整输入。');
   const cap=x=>x<0?'不投也亏':money(x);
-  const stats=[['预计总贡献',money(r.total)],['贡献率',r.rate===null?'—':r.rate.toFixed(1)+'%'],
-    ['保本广告费 / 单',cap(r.cap)],['保本 ROAS',r.roas===null?'—':r.roas.toFixed(2)+' ×']];
-  $('result').innerHTML='<div class="hero"><span>每单贡献利润</span><strong class="'+(r.profit<0?'loss':'')+'">'+money(r.profit)+'</strong><div class="grid">'+
-    stats.map(([k,n])=>'<div><span>'+k+'</span><b>'+n+'</b></div>').join('')+'</div></div>';
+  const stats=[['预计总贡献',money(r.total)],['保本广告费 / 单',cap(r.cap)],['保本 ROAS',r.roas===null?'—':r.roas.toFixed(2)+' ×']];
+  const rate=r.rate===null?'—':r.rate.toFixed(1)+'%';
+  const fraction=Math.min(100,Math.abs(r.rate??0));
+  const priceShare=(1-v.returns/100)*(1-v.fee/100);
+  const floor=priceShare>0 ? Math.ceil((v.cost*(1-v.returns/100)+v.ship+v.ads+v.back*v.returns/100)/priceShare*100-1e-8)/100 : null;
+  $('result').innerHTML=`
+    <div class="hero">
+      <div class="headline">
+        <div><span>每单贡献利润</span><strong class="${r.profit<0?'loss':''}">${money(r.profit)}</strong>
+        <span>${floor===null?'留存收入不足以计算保本价':'当前投放下，保本售价为 '+money(floor)}</span></div>
+        <figure class="ring">
+          <svg viewBox="0 0 100 100" fill="none" stroke-width="8" aria-hidden="true">
+            <circle cx="50" cy="50" r="44" stroke="#ffffff26"/>
+            <circle cx="50" cy="50" r="44" stroke="${r.profit<0?'#ffb699':'#d0fa95'}" pathLength="100" stroke-dasharray="${fraction} 100" transform="rotate(-90 50 50)"/>
+          </svg>
+          <figcaption>贡献率<b>${rate}</b></figcaption>
+        </figure>
+      </div>
+      <div class="grid">${stats.map(([k,n])=>'<div><span>'+k+'</span><b>'+n+'</b></div>').join('')}</div>
+    </div>`;
+  const kept=1-v.returns/100;
+  const costs=[['商品',v.cost*kept,'#22644e'],['广告',v.ads,'#78ae79'],
+    ['物流',v.ship+v.back*(1-kept),'#e2b468'],['平台',v.price*kept*v.fee/100,'#89aab7']];
+  const sum=costs.reduce((n,c)=>n+c[1],0);
+  $('breakdown').innerHTML=`
+    <div class="row"><h3>每单成本</h3><b>${money(sum)}</b></div>
+    <div class="bar" aria-hidden="true">${costs.filter(c=>c[1]>0).map(([,v,color])=>'<i style="flex:'+v+';background:'+color+'"></i>').join('')}</div>
+    <div class="legend">${costs.map(([name,v,color])=>'<div><i style="background:'+color+'"></i>'+name+'<b>'+money(v)+'</b></div>').join('')}</div>`;
   const sheet=fields.map(([id,name])=>[name,v[id]]).concat([['每单贡献利润',r.profit.toFixed(2)],['总贡献利润',r.total.toFixed(2)],[],['售价','每单贡献利润','保本广告费']]);
-  for(const factor of [1,.95,.9,.85,.8]){
-    const price=Number((v.price*factor).toFixed(2)), row=calculate({...v,price});
+  const scenarios=[1,.95,.9,.85,.8].map(factor=>{
+    const price=Number((v.price*factor).toFixed(2));
+    return {factor,price,row:calculate({...v,price})};
+  });
+  const max=Math.max(...scenarios.map(s=>Math.abs(s.row.profit)))||1;
+  for(const {factor,price,row} of scenarios){
     const tr=document.createElement('tr');
-    for(const val of [money(price),money(row.profit),cap(row.cap)]){
+    for(const val of [factor===1?'原价':factor*10+' 折',money(price),money(row.profit),cap(row.cap)]){
       const td=document.createElement('td');td.textContent=val;tr.append(td);
     }
+    tr.cells[2].innerHTML='<div class="metric"><i aria-hidden="true"><em style="width:'+Math.abs(row.profit)/max*100+'%"></em></i><span>'+money(row.profit)+'</span></div>';
     if(row.profit<0)tr.className='negative';
     $('rows').append(tr);
     sheet.push([price.toFixed(2),row.profit.toFixed(2),row.cap<0?'不投也亏':row.cap.toFixed(2)]);
